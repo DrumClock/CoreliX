@@ -1,0 +1,26 @@
+Instalace:
+----------------------------------------------
+
+1. step_check.py zkopíruj do ~/klipper/klippy/extras/
+2. do printer.cfg přidej:
+
+[step_check]
+
+3. nahraj test_motor.cfg 
+4. restartuj Klipper službu: 
+ sudo systemctl restart klipper 
+
+TEST:
+-----------------------------------------
+
+TEST_MOTOR SPEED=200 ACCEL=8000
+TEST_MOTOR SPEED=250 ACCEL=10000
+TEST_MOTOR SPEED=300 ACCEL=12000
+
+
+Výpis po testu:
+
+=== KONTROLA ZTRÁTY KROKŮ (tolerance 16 µkroků) ===
+stepper_x: rozdíl +12 µkroků (0.150 mm) -> OK
+stepper_y: rozdíl +0 µkroků (0.000 mm) -> OK
+VÝSLEDEK: OK – motory neztratily kroky
